@@ -1,0 +1,44 @@
+name: SLM Harness Lab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-harness-and-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install core package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run unit and integration test suite
+        run: |
+          pytest -v
+
+      - name: Validate Google Colab notebooks JSON and Python AST syntax
+        run: |
+          python -c "
+          import ast, json
+          from pathlib import Path
+          for nb_file in sorted(Path('notebooks').glob('*.ipynb')):
+              nb = json.loads(nb_file.read_text(encoding='utf-8'))
+              assert nb.get('nbformat') == 4, f'Invalid nbformat in {nb_file}'
+              code_cells = [c for c in nb['cells'] if c['cell_type'] == 'code']
+              assert len(code_cells) > 0, f'No code cells in {nb_file}'
+              for idx, cell in enumerate(code_cells):
+                  src = ''.join(cell['source'])
+                  ast.parse(src)
+              print(f'OK: {nb_file} ({len(code_cells)} code cells validated)')
+          "

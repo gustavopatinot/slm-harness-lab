@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Hugging Face & PyTorch local caches
+.cache/
+hf_cache/
+models/
+
+# Artefactos temporales de ejecución del laboratorio
+artifacts/
+*.log
+memory_store_*.json
+
+# IDEs
+.idea/
+.vscode/
+.DS_Store

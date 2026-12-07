@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "company": "AndesEdge Cloud & Hardware",
+    "currency": "USD",
+    "last_updated": "2026-12-01"
+  },
+  "products": {
+    "SKU-JETSON-NANO-8G": {
+      "name": "Módulo Edge AI Nano 8GB",
+      "category": "edge_compute",
+      "unit_price_usd": 249.50,
+      "stock": 34,
+      "power_watts": 15,
+      "recommended_slm": "SmolLM2-360M-Instruct"
+    },
+    "SKU-EDGE-BOX-16G": {
+      "name": "Servidor Industrial SLM Box 16GB VRAM",
+      "category": "edge_compute",
+      "unit_price_usd": 879.00,
+      "stock": 12,
+      "power_watts": 65,
+      "recommended_slm": "Qwen2.5-1.5B-Instruct"
+    },
+    "SKU-NPU-USB-ACCEL": {
+      "name": "Acelerador USB NPU INT4",
+      "category": "accelerator",
+      "unit_price_usd": 89.90,
+      "stock": 0,
+      "power_watts": 5,
+      "recommended_slm": "SmolLM2-135M-Instruct"
+    },
+    "SKU-SENSOR-TEMP-PRO": {
+      "name": "Sensor Industrial Modbus de Temperatura",
+      "category": "iot_sensor",
+      "unit_price_usd": 42.75,
+      "stock": 120,
+      "power_watts": 1.2,
+      "recommended_slm": "N/A"
+    }
+  },
+  "policies": {
+    "iva_Colombia": {
+      "title": "Impuesto IVA Estándar",
+      "rate_percent": 19.0,
+      "rule": "Todo pedido nacional suma un 19% de IVA sobre el subtotal después de descuentos."
+    },
+    "descuento_volumen": {
+      "title": "Política de Descuento por Volumen",
+      "threshold_units": 5,
+      "discount_percent": 12.5,
+      "rule": "Compras de 5 o más unidades del mismo SKU reciben 12.5% de descuento antes de IVA."
+    },
+    "garantia_rma": {
+      "title": "Política de Garantía y Devoluciones (RMA)",
+      "window_days": 30,
+      "rule": "Se aceptan devoluciones dentro de los 30 días calendario posteriores a la entrega si el sello ESD no fue violado. Productos sin stock entran en lista de espera de 14 días hábiles."
+    }
+  }
+}
